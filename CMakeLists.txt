@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 4.1)
-project(lambda_interpreter)
+project(lambda_calculus_interpreter)
 
 set(CMAKE_CXX_STANDARD 20)
 
