@@ -3,8 +3,12 @@ project(lambda_interpreter)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(lambda_interpreter main.cpp
-        src/tokenizer.h
-        src/parser.h
-        src/debruijn.h
-        src/interpreter.h)
+add_executable(lambda_interpreter
+        main.cpp
+        src/pretty.h
+)
+
+add_executable(lambda_repl
+        repl.cpp
+)
+

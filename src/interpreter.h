@@ -9,10 +9,6 @@
 
 namespace lc {
 
-/* =========================
-   Utilities
-   ========================= */
-
 inline std::unique_ptr<DBExpr> clone_db(const DBExpr& e) {
     if (auto v = dynamic_cast<const DBBoundVar*>(&e)) {
         return std::make_unique<DBBoundVar>(v->index);
@@ -32,14 +28,6 @@ inline std::unique_ptr<DBExpr> clone_db(const DBExpr& e) {
 inline bool db_is_value(const DBExpr& e) {
     return dynamic_cast<const DBAbs*>(&e) != nullptr;
 }
-
-/* =========================
-   De Bruijn core operations
-   From TAPL style:
-   shift(d, t, c)
-   subst(j, s, t, c)
-   subst_top(s, t) = shift(-1, subst(0, shift(1, s), t))
-   ========================= */
 
 inline std::unique_ptr<DBExpr> db_shift_impl(const DBExpr& t, int d, size_t cutoff) {
     if (auto v = dynamic_cast<const DBBoundVar*>(&t)) {
@@ -104,19 +92,9 @@ inline std::unique_ptr<DBExpr> db_subst_top(const DBExpr& s, const DBExpr& t) {
     return db_shift(*t1, -1);
 }
 
-/* =========================
-   Beta reduce one redex
-   (App (Abs body) arg) -> subst_top(arg, body)
-   ========================= */
-
 inline std::unique_ptr<DBExpr> db_beta(const DBAbs& abs, const DBExpr& arg) {
     return db_subst_top(arg, *abs.body);
 }
-
-/* =========================
-   Small step: normal order
-   leftmost outermost
-   ========================= */
 
 inline std::optional<std::unique_ptr<DBExpr>> step_normal_order(const DBExpr& t) {
     if (auto ap = dynamic_cast<const DBApp*>(&t)) {
@@ -144,11 +122,6 @@ inline std::optional<std::unique_ptr<DBExpr>> step_normal_order(const DBExpr& t)
 
     return std::nullopt;
 }
-
-/* =========================
-   Small step: applicative order
-   call by value, leftmost innermost
-   ========================= */
 
 inline std::optional<std::unique_ptr<DBExpr>> step_applicative_order(const DBExpr& t) {
     if (auto ap = dynamic_cast<const DBApp*>(&t)) {
@@ -183,10 +156,6 @@ inline std::optional<std::unique_ptr<DBExpr>> step_applicative_order(const DBExp
     return std::nullopt;
 }
 
-/* =========================
-   Full evaluation
-   ========================= */
-
 enum class Strategy {
     NormalOrder,
     ApplicativeOrder
@@ -220,11 +189,6 @@ inline std::unique_ptr<DBExpr> eval_applicative_order(const DBExpr& t, size_t ma
     return eval(t, Strategy::ApplicativeOrder, max_steps);
 }
 
-/* =========================
-   Debug pretty printer
-   DBBoundVar prints as #<index>
-   ========================= */
-
 inline std::string to_string_db(const DBExpr& e) {
     if (auto v = dynamic_cast<const DBBoundVar*>(&e)) {
         return "#" + std::to_string(v->index);
@@ -241,4 +205,4 @@ inline std::string to_string_db(const DBExpr& e) {
     throw std::runtime_error("to_string_db: unknown DBExpr node type");
 }
 
-} // namespace lc
+}

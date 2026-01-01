@@ -1,9 +1,11 @@
 # CLion
 .idea/
-cmake-build-*/
+cmake-build-debug/
+build/
 
 # Build artifacts
 lambda_interpreter
+lambda_repl
 
 # macOS
 .DS_Store

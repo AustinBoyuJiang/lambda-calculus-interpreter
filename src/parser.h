@@ -4,7 +4,6 @@
 
 #pragma once
 #include "tokenizer.h"
-#include <stack>
 
 struct Expr {
     virtual ~Expr() = default;
